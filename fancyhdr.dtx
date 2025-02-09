@@ -47,7 +47,7 @@
 %<*driver>
 % Specify options for the url and hyperref packages
 \PassOptionsToPackage{hyphens}{url}
-\PassOptionsToPackage{colorlinks,linktocpage}{hyperref}
+\PassOptionsToPackage{colorlinks,linktoc=all}{hyperref}
 \documentclass[a4paper]{l3doc}
 \addtolength\textheight{2cm}
 \usepackage{multicol}
@@ -64,7 +64,7 @@
 
 % The package fourier-orns defines \danger, which conflicts
 % with the 'danger' environment of l3doc.
-% We save, clear and restore \danger arounf this \usepackage
+% We save, clear and restore \danger around this \usepackage
 \let \liiidocxxxsavedanger\danger
 \let\danger\undefined
 \usepackage{fourier-orns}
@@ -76,7 +76,6 @@
 \usepackage{fancyvrb}
 \usepackage{graphicx}
 \usepackage{subcaption}
-\usepackage[colorlinks,linktocpage]{hyperref}
 \usepackage{ifthen}
 \ifdefined\NewDocumentCommand\else\usepackage{xparse}\fi
 \usepackage{enumitem}
@@ -1518,7 +1517,8 @@
 % \label{sec:fancyhdrbox}
 %
 % The \cs{fancyhdrbox} command can be used to align multi-line header
-% and footer fields and, for example, images. It is modelled after the
+% and footer fields and, for example, images. It is available in
+% \pkg{fancyhdr} version 5.0 and later. It is modelled after the
 % \PKGindex{makecell}
 % \pkg{makecell} package by Olga Lapko, but it is a bit simplified, and also has extra
 % vertical alignments \texttt{T} and \texttt{B}. And the vertical
@@ -1783,7 +1783,8 @@
 %
 % \subsubsection*{Two headers with \cs{fancyhdrbox} parts}
 % Finally, two headers with \cs{fancyhdrbox} parts. Note that these are
-% in different header fields (left and right).
+% in different header fields (left and right). They use the default
+% alignment (\texttt{cl}).
 %
 % \NoExample{image+\\twolineheader}
 % \begin{example}
@@ -1807,7 +1808,8 @@
 % In the next example the left header has an image in a \cs{fancyhdrbox}
 % with the default alignment. The right header has two
 % \cs{fancyhdrbox}|es, one with an explicit width of 4cm, the second
-% one with its natural width.
+% one with its natural width. They also use the default
+% alignment (\texttt{cl}).
 %
 % \NoExample{threeboxes}
 % \begin{example}
@@ -2650,7 +2652,7 @@
 % is completely missing (\texttt{0pt}). In that case the descenders are
 % cut off because they are outside of the paper, and even if there are
 % no descenders, the resulting layout with the footer at the edge of the
-% paper isn't esthetic. The beamer class has this layout.
+% paper isn't aesthetic. The beamer class has this layout.
 %
 % In this case we can shift the footer up with the \cs{fancyfootalign}
 % command (only available in \pkg{fancyhdr} 5.0 and later).
@@ -3509,17 +3511,12 @@
 % this will immediately end the current page, possibly leaving you with a
 % half-empty page, which may be undesirable.
 %
-% If this is not what you want, you can use the
-% \PKGindex{afterpage}%
-% \pkg{afterpage} package with:\\[1ex]
-% \CmdIndex{afterpage}\Cmd{afterpage\{}\Cmd{fancyhead[L]\{new value\}\}} or\\
-% \CmdIndex{pagenumbering}\Cmd{afterpage\{}\Cmd{pagenumbering\{roman\}\}}.
-% \\[1ex]
 % You cannot use \cs{afterpage}
-% to change the \cs{pagestyle} as the commands issued by \cs{afterpage}
-% are local in a group, and the \cs{pagestyle} command makes only local
-% changes. The \cs{pagenumbering} and the \cs{thispagestyle}
-% command make global changes, as well as changes to \LaTeX's counters,
+% to change the \cs{pagestyle} or elements of the pagestyle such as \cs{fancyhead}
+% as the commands issued by \cs{afterpage}
+% are local in a group, and the \cs{pagestyle} commands make only local
+% changes. However, the \cs{pagenumbering} and the \cs{thispagestyle}
+% command make global changes, and so do changes to \LaTeX's counters,
 % such as \cs{setcounter} and \cs{addtocounter}.
 % So these can be used\footnote{In \pkg{fancyhdr} version~3 and
 % earlier the commands like \cs{fancyhead} and \cs{fancyfoot} also made
@@ -5914,7 +5911,7 @@
 % In the actual code in the Example 35 file there is also some debugging
 % code added.
 %
-% \subsection{The headers in this document}
+% \section{The headers in this document}
 %
 % Now we will describe how the headers in the \pkg{fancyhdr}
 % documentation (this document) are constructed. This documentation
@@ -6012,7 +6009,7 @@
 %
 % In this documentation there are some cases that aren't covered by this
 % code: the \Cmd{part} commands do not have a corresponding
-% \Cmd{partmark}, and there are some hidden \Cmd{section*} commands that
+% \Cmd{partmark}, and there are some hidden \Cmd{section*} commands, which
 % do not call \Cmd{sectionmark}. In these cases we manually add the
 % \cs{checkposinpage} and \cs{setmarks} commands.
 %
@@ -6239,7 +6236,7 @@
 % conditionalized and they don't consume length registers. There is no need
 % to have them as length registers unless you want to do calculations with
 % them, which is unlikely. Note that this may make some uses of them
-% incompatible (i.e., if you have a file that uses \cs{setlength} or \cs{xxxx}!=)}
+% incompatible (e.g., if you have a file that uses \cs{setlength} or \cs{xxxx}!=)}
 %
 % \changes{fancyhdr v1.99a}{1996/05/10}{Added a few more \% signs.}
 %
@@ -9075,7 +9072,7 @@ You are advised to update your LaTeX installation.\MessageBreak
 % \end{macro}
 % \end{macro}
 %
-% \begin{macro}[internal]{\@tleftxmark}
+% \begin{macro}[internal]{\@leftxmark}
 % \begin{macro}[internal]{\@rightxmark}
 % Internal macros to extract the extra marks out of the marks storage.
 %    \begin{macrocode}
