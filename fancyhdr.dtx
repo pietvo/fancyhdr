@@ -100,6 +100,7 @@
 \newcommand{\PSindex}[1]{\index{page style>#1=\string\texttt{#1}}}
 \newcommand{\OPTindex}[1]{\index{option>#1=\string\texttt{#1}}}
 \newcommand{\PKGindex}[1]{\index{package>#1=\string\pkg{#1}}\ignorespaces}
+\newcommand{\PKG}[1]{\PKGindex{#1}\pkg{#1}}
 \renewcommand{\topfraction}{0.9}
 \renewcommand{\bottomfraction}{0.9}
 \renewcommand{\textfraction}{0.05}
@@ -711,8 +712,7 @@
 %   decorative line under the header), so that you can later select this
 %   page style as the page style for (part of) the
 %   document\footnote{These options were copied from the
-%   \PKGindex{nccfancyhdr}
-%   \pkg{nccfancyhdr} package, but contrary to that package, they are
+%   \PKG{nccfancyhdr} package, but contrary to that package, they are
 %   not automatically selected.}.
 % \end{itemize}
 %
@@ -1444,8 +1444,7 @@
 % \label{sec:fancycenter}
 %
 % \textbf{Note:} This section only applies to \pkg{fancyhdr} version~4.0
-% and later\footnote{This comes from the \pkg{nccfancyhdr}
-% \PKGindex{nccfancyhdr}
+% and later\footnote{This comes from the \PKG{nccfancyhdr}
 % package by Alexander I. Rozhenko.}.
 %
 % The fields in a fancy header and footer are prepared using \cs{parbox}
@@ -1519,8 +1518,7 @@
 % The \cs{fancyhdrbox} command can be used to align multi-line header
 % and footer fields and, for example, images. It is available in
 % \pkg{fancyhdr} version 5.0 and later. It is modelled after the
-% \PKGindex{makecell}
-% \pkg{makecell} package by Olga Lapko, but it is a bit simplified, and also has extra
+% \PKG{makecell} package by Olga Lapko, but it is a bit simplified, and also has extra
 % vertical alignments \texttt{T} and \texttt{B}. And the vertical
 % centering of \cs{fancyhdrbox} is better than the one from
 % \pkg{makecell}. The \cs{fancyhdrbox} command is primarily meant for
@@ -2435,7 +2433,7 @@
 % one entry on the page. In this case a test must be made to check if the
 % marks are the same.  However, \TeX's marks are strange beasts, which
 % cannot be compared out of the box with the plain \TeX{} \Cmd{if} commands.
-% Fortunately the \PKGindex{ifthen}\pkg{ifthen} package works well:
+% Fortunately the \PKG{ifthen} package works well:
 %
 % \Example{15}
 % \begin{example}
@@ -2764,7 +2762,7 @@
 % \end{example}
 %
 % \textbf{NOTE:} If you change the \cs{textwidth} in the middle of your
-% document, for example by using the \PKGindex{geometry}\pkg{geometry} package,
+% document, for example by using the \PKG{geometry} package,
 % by default the \cs{headwidth} will not change, as it picks up the value
 % of \cs{textwidth} at the beginning of the document. If you want it to track
 % the changes to \cs{textwidth}, you should use the command \verb|\fancyhfoffset{0pt}|
@@ -2894,8 +2892,8 @@
 % \renewcommand{\headrulewidth}{\iffloatpage{0pt}{0.4pt}}
 % \end{example}
 %
-% \textbf{NOTE:} There is also a package \PKGindex{floatpag}%
-% \pkg{floatpag}\footnote{\url{https://www.ctan.org/pkg/floatpag}} by Vytas
+% \textbf{NOTE:} There is also a package
+% \PKG{floatpag}\footnote{\url{https://www.ctan.org/pkg/floatpag}} by Vytas
 % Statulevičius and Sigitas Tolušis that has a command
 % \cs{floatpagestyle}\marg{pagestyle}, that applies \meta{pagestyle} to
 % all float pages, where \meta{pagestyle} can be defined with
@@ -2962,7 +2960,7 @@
 %
 % Some document writers prefer the pages to be numbered as \textsf{n} of
 % \textsf{m} where \textsf{m} is the number of pages in the document.
-% There is a package \PKGindex{lastpage}\pkg{lastpage}
+% There is a package \PKG{lastpage}
 % available which you can use with \pkg{fancyhdr} as follows:
 %
 % \Example{22}
@@ -2987,8 +2985,7 @@
 % the page number is odd, and if it is equal to the number of the last page.
 %
 % We use the macro \cs{getpagerefnumber} from the package
-% \PKGindex{refcount}%
-% \pkg{refcount}, because \cs{pageref} isn't always usable in a
+% \PKG{refcount}, because \cs{pageref} isn't always usable in a
 % numerical context (it is meant for typesetting only). This is also done in
 % following similar examples.
 %
@@ -3014,7 +3011,7 @@
 % In technical documentation very often page numbers are used of the form
 % 2-10 where the first number is the chapter number and the second is the
 % page number relative to the chapter. Sometimes section is used rather than
-% chapter. The package \PKGindex{chappg}\pkg{chappg} can be used to get this format.
+% chapter. The package \PKG{chappg} can be used to get this format.
 %
 % Basically this package redefines \cs{thepage} as
 % \cs{thechapter}\cs{chappgsep}\Cmd{arabic\{page\}}, where
@@ -3439,7 +3436,7 @@
 % the test inside the definition of \cs{headruleskip}, we can put it
 % outside, and then we can use the command \cs{ifthenelse}. So we put
 % the following in \Cmd{pagestyle\{switch\}}\footnote{Assuming we have
-% already loaded package \PKGindex{refcount}\pkg{refcount}.}:
+% already loaded package \PKG{refcount}.}:
 % \begin{code}
 %   \fancyheadinit{%
 %     \ifthenelse{\value{page}=\getpagerefnumber{otherpagestyle}}
@@ -3552,7 +3549,7 @@
 % survives the end of the group.
 %
 % An example is the \env{appendices} environment of the package
-% \PKGindex{appendix}\pkg{appendix}\footnote{Use the command `\texttt{texdoc appendix}' to
+% \PKG{appendix}\footnote{Use the command `\texttt{texdoc appendix}' to
 % see its documentation.} that you use to get special layout for your
 % appendices. If you also want to change the page headers and/or footers
 % for the appendices, you could use
@@ -3897,8 +3894,7 @@
 %
 % Finally you may want to put ``(Continued\ldots)'' in the \emph{text}
 % rather than in the header or the margin. Then you have to use the
-% \PKGindex{afterpage}%
-% \pkg{afterpage} package. We also decide to make a separate
+% \PKG{afterpage} package. We also decide to make a separate
 % environment \env{continued} for it\footnote{In the example files for
 % examples 27 and 28 this is also done; it is just not documented here.}.
 %
@@ -4131,7 +4127,7 @@
 % \cs{protect} does.
 %
 % \textbf{Note 4.} We test the value of \cs{APcommand} with \cs{ifx},
-% not with \cs{ifthenelse} from the \PKGindex{ifthen}\pkg{ifthen} package. The
+% not with \cs{ifthenelse} from the \PKG{ifthen} package. The
 % latter completely expands its parameters, and because \cs{APcommand}
 % has a recursive definition when it is not empty, that would cause
 % \TeX{} to fail. We only want to check the definition of
@@ -4245,7 +4241,7 @@
 % necessary to prevent the \cs{thispagestyle} to be executed too early.
 %
 % \textbf{NOTE:} If you are using the package
-% \pkg{tocloft}\PKGindex{tocloft}, some of the solutions given here for
+% \PKG{tocloft}, some of the solutions given here for
 % the Table of Contents and List of Figures/Tables may not work (but
 % others may). This is because this package changes the layout of these.
 % In particular, the first page of these will by default have page style
@@ -4369,9 +4365,7 @@
 % pictures. With a DVI based \texttt{latex} we could use PS or EPS
 % pictures. Or any other supported image format.}
 % where $\langle n\rangle$ is
-% the page number and that we use the \pkg{graphics} or  \pkg{graphicx} package.
-% \PKGindex{graphics}
-% \PKGindex{graphicx}
+% the page number and that we use the \PKG{graphics} or \PKG{graphicx} package.
 % To put the movie in the  right-hand side bottom corner the following will work:
 %
 % \Example{30}
@@ -4529,8 +4523,7 @@
 %
 % Floats are page elements that float with respect to the rest of the
 % document. Standard floats are tables and figures, but with the
-% \PKGindex{float}%
-% \pkg{float} package you can easily make new ones, like algorithms. Most
+% \PKG{float} package you can easily make new ones, like algorithms. Most
 % of the time floats work satisfactory, but sometimes \LaTeX{} seems too
 % stubborn to do what you want. This section describes how you can influence
 % \LaTeX{} so that it will do most of the time what you want. There might,
@@ -4636,8 +4629,7 @@
 % \item Of course deleting the ``\texttt{t}'' will help, but in general this is
 %   undesirable, as you may want the float to be placed at the top of the
 %   next page.
-% \item \PKGindex{flafter}%
-%   use the \pkg{flafter} package which causes floats never to be
+% \item use the \PKG{flafter} package which causes floats never to be
 %   placed ``backwards''.
 % \item use the command \cs{suppressfloats[t]}.  This
 % \CmdIndex{suppressfloats}%
@@ -4650,8 +4642,8 @@
 % of the document or the end of a chapter, you can insert a \cs{clearpage}
 % command. This will start a new page and insert all pending floats before
 % continuing. If it is undesirable to have a page break you can use the
-% \pkg{afterpage} package and the following command:
-% \PKGindex{afterpage}\CmdIndex{afterpage}\CmdIndex{clearpage}%
+% \PKG{afterpage} package and the following command:
+% \CmdIndex{afterpage}\CmdIndex{clearpage}%
 % \begin{code}
 % \afterpage{\clearpage}
 % \end{code}
@@ -4661,9 +4653,9 @@
 % may give strange results, however.
 %
 % Finally, if you want a float only at the place where you define it, without
-% \LaTeX{} moving it whatsoever, you can use the \pkg{float} package and
+% \LaTeX{} moving it whatsoever, you can use the \PKG{float} package and
 % give the command:
-% \PKGindex{float}\CmdIndex{restylefloat}%
+% \CmdIndex{restylefloat}%
 % \begin{code}
 % \restylefloat{figure}
 % \end{code}
@@ -4672,8 +4664,8 @@
 % and only HERE''. This may cause an unwanted page break however.
 % If you want to avoid the unwanted page break, i.e., let
 % \LaTeX{} move the float only if it doesn't fit on the page, then use the
-% \pkg{afterpage} package with:
-% \PKGindex{afterpage}\CmdIndex{afterpage}\CmdIndex{clearpage}%
+% \PKG{afterpage} package with:
+% \CmdIndex{afterpage}\CmdIndex{clearpage}%
 % \begin{code}
 % \afterpage{\clearpage \begin{figure}[H] ... \end{figure}}
 % \end{code}
@@ -4685,8 +4677,7 @@
 % with \cs{clearpage} in them will usually help. In some cases there
 % really are too many floats, as \LaTeX{} has a limited number of ``boxes'' to
 % store the floats. The package
-% \PKGindex{morefloats}%
-% \pkg{morefloats} can be used to increase
+% \PKG{morefloats} can be used to increase
 % this number. If you need still more then you must edit a private copy of
 % this file, but even then there will be some limit that you cannot pass.
 % Then your only resort will be to change your document.
@@ -4718,8 +4709,7 @@
 %
 % \subsection{Tables}
 %
-% For tables longer than a page you can use the \pkg{longtable} package.
-% \PKGindex{longtable}
+% For tables longer than a page you can use the \PKG{longtable} package.
 % This package defines a \texttt{longtable} environment that is a kind of
 % amalgamation of \env{table} and \env{tabular}. It has approximately
 % the same syntax as the  \env{tabular} environment, but it adds some
@@ -4732,10 +4722,10 @@
 % out of order. Another problem could be that the \texttt{longtable} starts
 % rather far down the page, which isn't a pleasant sight. If you want the
 % \texttt{longtable} to start at the top of the page, the best thing to do is
-% to include it in an \cs{afterpage} command (using the \PKGindex{afterpage}\pkg{afterpage}
+% to include it in an \cs{afterpage} command (using the \PKG{afterpage}
 % package). As a \env{longtable} is by definition large, it is best to put
 % it in a separate file, and \cs{input} it in the \cs{afterpage} command:
-% \CmdIndex{afterpage}\PKGindex{afterpage}\CmdIndex{clearpage}%
+% \CmdIndex{afterpage}\CmdIndex{clearpage}%
 % \begin{code}
 % \afterpage{\input{mytable}}
 % \end{code}
@@ -4825,7 +4815,7 @@
 %
 % If you want your multi-page figure to start at a left-hand side
 % (even-numbered) page you can use a test in the \cs{afterpage} command
-% (using the \PKGindex{ifthen}\pkg{ifthen} package):
+% (using the \PKG{ifthen} package):
 % \CmdIndex{afterpage}
 % \CmdIndex{ifthenelse}
 % \begin{code}
@@ -4892,8 +4882,7 @@
 % \item It is clumsy to make the captions of all but the first part of the figure
 % \item It is hard to refer to the parts separately
 % \end{enumerate}
-% \PKGindex{subcaption}%
-% For this the \pkg{subcaption} package comes to the rescue. First it
+% For this the \PKG{subcaption} package comes to the rescue. First it
 % \CmdIndex{ContinuedFloat}%
 % has a \cs{ContinuedFloat} command to indicate that a figure is a
 % continuation of a previous one, and therefore will not get a new
@@ -5151,7 +5140,7 @@
 %   \item The \cs{fancyheadinit}, \cs{fancyfootinit}, and
 %     \cs{fancyhfinit} commands.
 %   \item[] \textbf{Note:} The following changes were mostly copied from the
-%     \PKGindex{nccfancyhdr}\pkg{nccfancyhdr} package by Alexander I. Rozhenko.
+%     \PKG{nccfancyhdr} package by Alexander I. Rozhenko.
 %   \item The \cs{fancycenter} command (section~\ref{sec:fancycenter}).
 %   \item The \texttt{headings} and \texttt{myheadings} package options
 %     (see section~\ref{sec:options}).
@@ -5415,7 +5404,7 @@
 %
 % \subsection{Using automatic truncation}
 %
-% For this solution we use the \PKGindex{truncate}\pkg{truncate} package by Donald
+% For this solution we use the \PKG{truncate} package by Donald
 % Arseneau. This has a \cs{truncate}\CmdIndex{truncate} command that
 % truncates a text to a maximum size, when it exceeds that size. We put
 % both headers in \cs{truncate} to limit it to half the \cs{headwidth}.
@@ -5737,7 +5726,7 @@
 % \hspace*{2em}use the first subsection\\
 % \textbf{fi}\\[1ex]
 % We use the
-% package \PKGindex{ifthen}\pkg{ifthen} for the test.
+% package \PKG{ifthen} for the test.
 %
 % \Example{35}[(continued)]
 % \begin{example}
@@ -6110,7 +6099,7 @@
 % \setbox\dashbox\hbox{.}
 % \noindent\makebox[\textwidth][c]{\xleaders\copy\dashbox\hfill.}\\
 %
-% Here is an example with a color gradient, using \PKGindex{tikz}\pkg{tikz}:
+% Here is an example with a color gradient, using \PKG{tikz}:
 % \CmdIndex{tikz}
 % \begin{code}
 % \usepackage{tikz}
@@ -6405,7 +6394,7 @@
 % \changes{fancyhdr v5.2}{2025/01/15}{Use \cs{@ifundefined} instead of
 % \cs{f@nch@ifundefined}.}
 % Standard styles are redefined optionally. These definitions are
-% borrowed from the \PKGindex{nccfancyhdr}\pkg{nccfancyhdr} package
+% borrowed from the \PKG{nccfancyhdr} package
 % by by Alexander I. Rozhenko.
 %
 % \begin{macro}[internal]{\ps@myheadings}
@@ -7280,7 +7269,7 @@
 \def\f@nch@center#1[#2]#3#4#5{%
 %    \end{macrocode}
 % At first, we execute the case when the \meta{center-field} is empty\footnote{%
-% This code is reused from the \PKGindex{nccfancyhdr}\pkg{nccfancyhdr} package by Alexander I. Rozhenko}:
+% This code is reused from the \PKG{nccfancyhdr} package by Alexander I. Rozhenko}:
 %    \begin{macrocode}
   \def\@tempa{#4}\ifx\@tempa\@empty
     \hbox to\linewidth{\color@begingroup{#3}\hfil {#5}\color@endgroup}%
@@ -8137,7 +8126,7 @@
 % and \cs{f@nch@botfloat}.}
 %   Redefine \cs{@makecol} so that we can capture if there are
 %   top/bottom floats, footnotes or if we are on a float page. Because
-%   of a clash with the \PKGindex{footmisc}\pkg{footmisc} package we do this at
+%   of a clash with the \PKG{footmisc} package we do this at
 %   \verb+\begin{document}+.\\
 %   We need a boolean \cs{iff@nch@footnote} to capture if there was a footnote.
 %
@@ -8660,7 +8649,7 @@ You are advised to update your LaTeX installation.\MessageBreak
 % \changes{extramarks v5.0}{2024/11/30}{Check if \pkg{extramarks}
 % version 5 is not used with a too old version of \pkg{multicol}.}
 % \changes{extramarks v5.1}{2025/01/04}{Bug fix: use \cs{IfPackageLoadedT}.}
-% We also do a sanity check for the package \PKGindex{multicol}\pkg{multicol}. If it is
+% We also do a sanity check for the package \PKG{multicol}. If it is
 % too old it will not work correctly with the new \pkg{extramarks}. In that
 % case \pkg{extramarks-v4} should be used instead. So in that case
 % we give a warning and then load package \pkg{extramarks-v4}.
