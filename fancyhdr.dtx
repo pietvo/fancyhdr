@@ -4516,6 +4516,253 @@
 % }
 % \end{example}
 %
+% \section{Documents with changing page layouts}
+% \label{sec:geometry}
+%
+% Sometimes in a document some pages have a different layout than others.
+% For example, they could have a taller or lower header or
+% footer. Or some pages may have a different size, e.g., a `landscape'
+% page in a document where most pages have a `portrait' orientation, or an
+% A3 page in an A4 document. In this section we present ways to adapt
+% the headers and/or footers to these changes.
+%
+% Changes in these layouts are often made with the
+% \PKG{geometry} package. Another package that is
+% useful with these layouts is \PKG{typearea}. We
+% will also discuss these in this section.
+%
+% \subsection{Tall header and/or footer on some pages}
+%
+% Sometimes you want a taller header on one page, for example a
+% letterhead or company information on the first page of a document.
+% Also sometimes journal articles have a larger footer on the first page
+% with information about the author(s) or the institution where the
+% paper originates. In this section we describe a couple of techniques
+% to achieve this.
+%
+% In general it isn't a good idea to enlarge the header or footer height
+% (\cs{headheight} or \cs{footskip}) just for a singe page, because it
+% would also require adapting \cs{textheight}, and these are difficult
+% to restore for the next page if there isn't a clear page break between
+% the two pages. The \PKG{geometry} package has commands to change
+% these mid-document (\cs{newgeometry} and \cs{restoregeometry}), but
+% these introduce a page break. If the page break is required then this
+% can be a good solution, but otherwise we need a different technique.
+%
+% We can just put a taller header/footer in a page style definition, but
+% this causes two problems:
+% \begin{itemize}
+% \item \PKG{fancyhdr} will complain that \cs{headheight}/\cs{footskip}
+%       is too small
+% \item the taller header/footer may overwrite part of the text of the page
+% \end{itemize}
+% We will find solutions to these problems.
+%
+% First we will put an extra tall header on the first page (logo +
+% company information). This could for example be the letterhead. We use
+% the normal \pkg{fancyhdr} header, but we put a \cs{smash} around
+% the header so that its height is hidden (effectively this makes the
+% height 0). This suppresses the \pkg{fancyhdr} warning. It doesn't
+% change the layout.
+%
+% To compensate for the extra space that the header takes we add a
+% \Cmd{vspace*\{4cm\}} (=the height of the header) at the beginning of
+% the page. Depending on the aesthetics of the user this could be a bit
+% less or more.
+%
+% This technique can also be used on any page that has a page break
+% before it.
+%
+% \Example{32}[A]
+% \begin{example}
+% \usepackage[export]{adjustbox}
+% \newcommand\letterhead{%
+%   \fancycenter{\includegraphics[height=4cm,valign=t]{example-image-a}}
+%               {}
+%               {\fancyhdrbox[t]{COMPANY NAME\\Street Address\\City}}%
+% }
+% \fancypagestyle{letterhead}{%
+%   \fancyhf{}
+%   \fancyhead[L]{\smash{\letterhead}}
+%   \fancyfoot[C]{\thepage}
+%   \renewcommand{\headrule}{}
+% }
+% . . .
+% \thispagestyle{letterhead}
+% \vspace*{4cm}
+% \end{example}
+%
+% We can also achieve the same effect in a different way. We can use
+% an empty header, for example \Cmd{pagestyle\{plain\}}, and then put
+% the required header (\cs{letterhead}) in the main text, but moved up to
+% where the header would be. We do this with a negative
+% \cs{vspace}. The amount is
+% $-(\cs{headheight}+\cs{headsep}+\cs{topskip})$ (see
+% figure~\ref{fig:layout} on page~\pageref{fig:layout}).
+%
+% \Example{32}[B]
+% \begin{example}
+% \thispagestyle{plain}
+% \vspace*{-\dimeval{\headheight+\headsep+\topskip}}
+% \noindent\letterhead
+% \end{example}
+% Note that we don't use \cs{smash} here, because we want the full
+% height of the letterhead.
+%
+% It is even possible to do this on a page that doesn't have a page
+% break before it if we are a bit careful. If we can anticipate the situation on the previous
+% page then we can use the technique from
+% section~\ref{sec:nextpagestyle} with the \cs{afterpage} command from
+% the \PKG{afterpage} package and we combine this with the first
+% solution of the current section, because this is the simplest.
+%
+% \Example{32}[C]
+% \begin{example}
+% \usepackage{afterpage}
+% . . .
+% \afterpage{\thispagestyle{letterhead}\vspace*{4cm}}
+% \end{example}
+% We could also use the second technique, but
+% then we have to compensate the negative \cs{vspace} with a positive
+% one after the letterhead, which is more complicated.
+% \begin{code}
+% \afterpage{\thispagestyle{plain}%
+%   \vspace*{-\dimeval{\headheight+\headsep+\topskip}}%
+%   \letterhead
+%   \vspace{\dimeval{\headheight+\headsep+\topskip}}%
+% }
+% \end{code}
+%
+% \textbf{NOTE:} This might give unexpected results if you have float
+% pages in your document, because \cs{afterpage} skips over float pages.
+% So the changed header may end up on a page where you don't want it.
+%
+% We could also use the \PKG{geometry} package to change the
+% \cs{headheight} of a single page or a few pages with the
+% \cs{newgeometry} command, and restore the original one with
+% \cs{restoregeometry}. However, these commands both introduce a page
+% break. If that is not a problem, this might be the cleanest solution.
+% So we could increase
+% the \cs{headheight} and then we would have to make \cs{textheight}
+% accordingly smaller. This can be done by using the
+% \texttt{includehead} option in \PKG{geometry}, or
+% \texttt{includeheadfoot} if we also want to change the footer height.
+%
+% \Example{32}[D]
+% \begin{example}
+% \usepackage[a4paper,includeheadfoot]{geometry}
+% . . .
+% \fancypagestyle{tallheader}{%
+%   \fancyhf{}
+%   \fancyhead[L]{\raisebox{\depth}{\letterhead}}
+%   \fancyfoot[C]{\thepage}
+% }
+%
+% \newgeometry{headheight=118pt,includeheadfoot}
+% \thispagestyle{tallheader}
+% . . .
+% A page of text
+% . . .
+% \restoregeometry
+% \end{example}
+% Note: the \cs{raisebox} is to ensure that the bottom of the image is
+% at the baseline of the header.
+%
+% Now we want to do the same with the footer: a taller footer on the
+% current page. We can define a new page style \texttt{tallfooter} with
+% the tall footer (e.g. a logo), and keep the footer height the same.
+% To prevent warnings from \pkg{fancyhdr} we also use \cs{smash}
+% to hide the footer height from \pkg{fancyhdr}.
+%
+% However, if the page is filled normally with text, the footer will
+% overwrite the bottom of the text. We need extra white space at the
+% bottom. This can de done with the \cs{enlargethispage} command with
+% a negative length.
+%
+% \textbf{NOTE:} We have to be careful, not to put this code too close
+% to the bottom of the page, otherwise it will not work. As this kind of
+% construct is often used at the first page of a document, it is best to
+% put it also at the beginning.
+% \Example{32}[E]
+% \begin{example}
+% \fancypagestyle{tallfooter}{%
+%   \fancyfoot[L]{\smash{\includegraphics[height=4cm,valign=b]{example-image-a}}}
+% }
+% . . .
+% \thispagestyle{tallfooter}
+% \enlargethispage{-4cm}
+% \end{example}
+% As a curiosity, we can also use this technique with \cs{afterpage} to
+% change the footer on the next page.
+% \Example{32}[F]
+% \begin{example}
+% \afterpage{\thispagestyle{tallfooter}%
+%            \enlargethispage{-4cm}}
+% \end{example}
+%
+% \bigskip
+%
+% Now we extend this technique to have different header heights on left
+% (even) and right (odd) pages.
+%
+% The layout we are going to make takes two pages (a ``spread'') together:
+% We put a tall header on the left page, and no header at all at the
+% right page. As we can't change the actual \cs{headheight} without
+% page breaks, we simulate this again with \cs{vspace} like in
+% previous examples. We do this again with \cs{afterpage}, but in the
+% \cs{afterpage} we have to check if we are on an even or odd page. On an
+% even page we use the technique from part C above, on an
+% odd page we insert a negative \cs{vspace} to compensate for the
+% header stuff like in part D:\\
+% \Cmd{vspace*\{-\cs{dimeval}\{\cs{headheight}+\cs{headsep}+\cs{topskip}\}\}}.
+%
+% We define a pagestyle \texttt{evenodd} to be used on these pages with
+% the tall header on the even pages and an empty header on the odd
+% pages.
+% \Example{32}[G]
+% \begin{example}
+% \newcommand\evenhead{%
+%   \fancycenter{\fancyhdrbox[T]{\includegraphics[height=2cm]{example-image}}}
+%               {}
+%               {\Huge\fancyhdrbox[T]{EVEN PAGE HEADER\\SECOND LINE}}}
+%
+% \fancypagestyle{evenodd}{%
+%   \fancyhf{}
+%   \fancyhead[LE]{\smash{\evenhead}}
+%   \fancyfoot[C]{\thepage}
+%   \renewcommand{\headrulewidth}{0pt}
+% }
+% \end{example}
+%
+% Then we define a command \cs{nextpage}, to be executed in the
+% \cs{afterpage}, which calls \Cmd{thispagestyle\{evenodd\}},
+% inserts the proper \cs{vspace} and launches
+% a new \cs{afterpage}. We start it with \Cmd{afterpage\{\cs{nextpage}\}}
+% and we can stop the cycle with \Cmd{renewcommand\{\cs{nextpage}\}\{\}}.
+%
+% The reason we use \Cmd{thispagestyle\{evenodd\}} on each page instead of just
+% calling \Cmd{pagestyle\{evenodd\}} is that we would need a pagebreak
+% before it to get it acting at the proper place,
+% and it would be more difficult to return to the default
+% page style. However, if the part where we want to use this special
+% page style is delimited by page breaks, or we want to apply it to the
+% whole document, we can do this.
+%
+% \Example{32}[G]
+% \begin{example}
+% \newcommand{\nextpage}{%
+%   \thispagestyle{evenodd}%
+%   \ifodd\value{page}%
+%     \vspace*{-\dimeval{\headheight+\headsep+\topskip}}%
+%   \else
+%     \vspace*{2cm}% or \rule{0pt}{2cm}%
+%   \fi
+%   \afterpage{\nextpage}%
+% }
+%
+% \afterpage{\nextpage}
+% \end{example}
+%
 % \section{Float placement}
 %
 % \textbf{Note: This section is not about \pkg{fancyhdr}, but about
