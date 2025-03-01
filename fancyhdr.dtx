@@ -4763,6 +4763,292 @@
 % \afterpage{\nextpage}
 % \end{example}
 %
+% \subsection{Landscape pages in a portrait document}
+% \label{sec:landscape}
+%
+% Sometimes you want one page or a few pages in a `portrait' document to
+% be in `landscape' orientation.\footnote{A portrait page has a height
+%   that is greater than its width; a landscape page has a width that is
+%   greater than its height.}
+% This is often used when there is a particularly wide table or figure
+% that doesn't fit in the normal text width.
+%
+% There are various ways to do this, and there are some options that have to be considered, for example
+% \begin{itemize}
+% \item do we want only the text body to be rotated,
+% \item or also the headers and footers of the page?
+% \item will the page also be rotated on the screen if we view it?
+% \end{itemize}
+%
+% One way to do this is to use the \PKG{rotating} package. It has an
+% environment \env{sidewaystable} to insert a table in landscape
+% orientation, like the following:
+% \Example{32}[H]
+% \begin{example}
+% \begin{sidewaystable}
+% \caption{Tables which are too wide to fit, can be written using the
+%               `sidewaystable' environment}
+% \begin{tabular*}{\textheight}...
+% . . .
+% \end{tabular*}
+% \end{sidewaystable}
+% \end{example}
+%
+% Note the following:
+% \begin{itemize}
+% \item There is also a similar \env{sidewaysfigure} environment for
+% figures, as well as other commands and environments to rotate other
+% contents.
+% \item Only the \env{table}/\env{figure} is rotated, including
+% its caption. In particular the page header and footer are not rotated.
+% This makes sense for printed material, like journals and books.
+% It also means it doesn't affect \pkg{fancyhdr} usage.
+% \item The page itself is not rotated. This also makes sense for
+% printed material, but makes it difficult to read on screen.
+% \item The width and height of the page are not changed. Therefore the
+% width that is available for the table or figure is \cs{textheight},
+% not \cs{textwidth}.\\
+% So we use \Cmd{begin\{tabular*\}\{\cs{textheight}\}}.
+% \item The \env{sidewaystable}/\env{sidewaysfigure} occupies a
+% separate page, which is a float page. Because it floats, it doesn't
+% break the main text.
+% \item There can only be one \env{sidewaystable}/\env{sidewaysfigure} on a page.
+% \item It cannot cross multiple pages, so it cannot be used for a
+% landscape \env{longtable} that needs more than one page.
+% \end{itemize}
+%
+% Another way to do this is to use the \PKG{lscape} package. It has
+% an environment \env{landscape} that typesets its contents in
+% landscape orientation. The environment can span several pages and is
+% therefore suitable for use with \env{longtable}.
+% We use it here with the same table as in the previous example.
+% \Example{32}[I]
+% \begin{example}
+% \usepackage[pdftex]{lscape}
+% . . .
+% \begin{landscape}
+%   \begin{table}
+%     \caption{Tables which are too wide to fit, ...}
+%     \begin{tabular*}{\linewidth}...
+%       . . .
+%     \end{tabular*}
+%   \end{table}
+% \end{landscape}
+% \end{example}
+%
+% There are some differences with the `\env{sideways\ldots}' solution:
+% \begin{itemize}
+% \item As mentioned above, it can span several pages.
+% \item The contents can be any text, not just tables or figures.
+% \item Tables and figures in the \env{landscape} environment float
+% within this environment, not outside of it.
+% \item The \env{landscape} environment introduces a page break
+% (\cs{clearpage}) at both ends, which can lead to partially filled
+% pages.
+% \item \cs{textheight} is set inside of the environment to the
+% height of the rotated page, which is the value of \cs{textwidth}
+% outside of the environment. On the other hand, \cs{textwidth} is
+% not changed. However, the width of the rotated page is available in
+% \cs{hsize}, \cs{columnwidth} and \cs{linewidth}. Therefore,
+% we use \Cmd{begin\{tabular*\}\{\cs{linewidth}\}} here.
+% \item The \PKG{pdflscape} package is an extension of
+% \PKG{lscape} that makes the \env{landscape} pages also to be
+% rotated in the PDF file, so that it will be more pleasant to read on
+% screen. This can also be achieved with
+% \Cmd{usepackage[pdftex]\{lscape\}}, but this works only with
+% \texttt{pdflatex}, whereas \PKG{pdflscape} works with a variety of
+% \LaTeX{} processors, including routes like via DVI and \texttt{dvips}.
+% \end{itemize}
+%
+% \subsubsection*{Using the packages \PKG{typearea} and \PKG{geometry}}
+%
+% In all the previous examples, we implemented a landscape page by
+% rotating the text body of the page, and maybe instructing the PDF
+% processor to show the whole page rotated on the screen. But we did not
+% change the page size or paper size. In the next two examples we are
+% going to do just that: we will change the page size, and
+% correspondingly the size of the text on the page, so that its width
+% will be greater than its height. And we will not rotate any part of
+% it. So then finally we will have landscape pages with the headers and
+% footers on the long side, i.e. parallel to the text.
+%
+% The first solution will use the \PKG{typearea} package. This
+% package is part of the `KOMA-Script' bundle by Markus
+% Kohm\footnote{Currently maintained by Frank Neukam, Markus Kohm and
+% Axel Kielhorn}. This is a collection of documentclasses and supporting
+% packages that offer documents in European style. When using one of the
+% KOMA-Script documentclasses, e.g. \cls{scrbook}, \cls{scrreprt}, or \cls{scrartcl},
+% \PKG{typearea} is automatically loaded, so you should not load it
+% yourself. However, \PKG{typearea} works also with other
+% documentclasses, e.g. \cls{book}, \cls{report} and
+% \cls{article}. So if you want to use it you have to add
+% \Cmd{usepackage\{typearea\}} to your preamble in these cases.
+%
+% The main purpose of \PKG{typearea} is to calculate optimal (in a
+% typographic sense) page layouts. So it determines the margins, text
+% width and height, etc. of the document in a typographically good way.
+% See the documentation of KOMA-Script\footnote{Use the command
+% `\texttt{texdoc typearea}'}.
+%
+% But \PKG{typearea} can also be used to change the page size if
+% given the proper options. Although \PKG{typearea} overlaps some
+% functionality of the \PKG{geometry} package, they both have
+% functions that the other one doesn't have. In the next example we will
+% see how these can work together.
+%
+% For now, let's see how we can use \PKG{typearea} to put one page
+% (or several pages) in landscape mode.
+%
+% We have to tell \PKG{typearea} that when it changes the paper size
+% it should communicate that to the PDF processor. This is done with the
+% \texttt{pagesize} option. Usually this option finds out which PDF
+% processor is used, otherwise we have to tell it, for example by using
+% \texttt{pagesize=pdftex} or \texttt{pagesize=luatex} in the
+% \cs{usepackage} command.
+%
+% We can also give options with the \cs{KOMAoptions} command as shown below.
+%
+% So here is the code for a landscape page.
+%
+% \Example{32}[J]
+% \begin{example}
+% \usepackage[pagesize]{typearea}
+% . . .
+% \newlength\origtextwidth
+% \setlength\origtextwidth\textwidth
+% \fancyhfoffset{0pt}
+% . . .
+% \begin{document}
+% . . .
+% \storeareas\normalpapersize
+% \clearpage
+% \KOMAoptions{paper=landscape, pagesize}
+% \areaset{\textheight}{\origtextwidth}
+% \recalctypearea
+%
+% Landscape Section
+%
+% \clearpage
+% \normalpapersize
+% \end{example}
+%
+% Note: we have to do a \cs{clearpage} (or \cs{newpage} or
+% \cs{cleardoublepage}) before and after the landscape page, because we
+% can't change the page size mid-page. The \PKG{typearea} commands don't do
+% this, so if you leave them out you get a strange mix of already
+% changed paper size on the current page, with the then current text
+% width and height.
+%
+% The command \Cmd{storeareas\meta{macro}} stores the current page
+% layout variables in the \meta{macro} (here \cs{normalpapersize}), and we use that
+% macro after the landscape page to reset the page layout to the saved value.
+%
+% Also note that we use the command \Cmd{fancyhfoffset\{0pt\}}. This
+% makes sure that changes to \cs{textwidth} are also applied to
+% \cs{headwidth}. Otherwise you get a narrow header and footer on a wide
+% page. Of course if you already had a \cs{fancyhfoffset} that would be
+% sufficient.
+%
+% The command \Cmd{areaset\{\cs{textheight}\}\{\cs{origtextwidth}\}} sets the
+% width and height of the text area of the new page to its two
+% parameters\footnote{These is also an optional parameter that is of no
+% concern in this example.}. We want to swap the width and height of the
+% page, so to set them to \cs{textheight} and \cs{textwidth}, but this
+% command first sets \cs{textwidth} to its first argument and then
+% \cs{textheight} to the second argument. So we can't use \cs{textwidth}
+% for the second argument as it would have been overwritten when
+% \cs{areaset} uses it. Therefore we save it first in \cs{origtextwidth}
+% and use that. For symmetry reasons we could have done the same for
+% \cs{textheight}.
+%
+% Finally we call \cs{recalctypearea} which recalculates the page size related variables.
+%
+% You may notice that in the previous example the landscape page
+% (see the \texttt{example32} file) does have quite a lot of unused
+% horizontal space on both sides. The reason is
+% that the standard page dimensions of \LaTeX's \cls{article} class
+% are quite a bit smaller than the A4 page that we use. Also
+% \PKG{typearea} reserves a fair amount of space for the `marginpar'
+% area. If we want to put a particularly wide
+% table or figure on this page, this would be a waste.
+%
+% One way to use this extra space is to include the marginpar in the
+% first argument of \cs{areaset}, like
+% \begin{code}
+% \areaset{\dimeval{\textheight+\marginparsep+\marginparwidth}}{\origtextwidth}
+% \end{code}
+%
+% Another way is to use the \PKG{geometry} package, which gives us
+% much more control of the page layout. If we do this, we abandon the
+% calculations that \PKG{typearea} makes to get a nice typographic
+% layout.
+%
+% We can combine the features of \PKG{typearea} and
+% \PKG{geometry}, so that we can change to landscape mid-document
+% (which can't be done with \PKG{geometry}), and still prescribe our
+% own margins, etc. with the \cs{newgeometry} command. For this we have
+% to tell \PKG{typearea} that it should share its calculations with
+% \PKG{geometry} by giving it the \texttt{usegeometry} option.
+% \begin{code}
+% \usepackage[usegeometry]{typearea}
+% or
+% \KOMAoptions{usegeometry}
+% \end{code}
+%
+% So here is an example:
+%
+% \Example{32}[K]
+% \begin{example}
+% \clearpage
+% \KOMAoptions{paper=landscape, pagesize, usegeometry}
+% \recalctypearea
+% \newgeometry{% geometry settings
+%   margin=3cm, headheight=14pt, includeheadfoot
+% }
+%
+% Landscape section
+%
+% \restoregeometry
+% \normalpapersize
+% \end{example}
+%
+% The initial \cs{clearpage} is necessary, because without it, the page
+%  size change would be applied to the current page.
+%
+% We can leave out the \cs{areaset} because the area size will be set by
+% \cs{newgeometry}. However we need \cs{recalctypearea} to send the
+% paper size information to \PKG{geometry}.
+%
+% At the end, the effect of the \cs{restoregeometry} is overridden by
+% \cs{normalpapersize} so we could leave it out, but we give it anyway because it is the proper
+% way to end a \cs{newgeometry}. If we would leave it out we would need
+% a \cs{clearpage} anyway to start a new page for the return to portrait
+% mode. And the \cs{normalpapersize} is necessary to change the
+% papersize to portrait, because \cs{restoregeometry} doesn't do that.
+%
+% \subsubsection*{An A3 page in an A4 document}
+%
+% We finish by inserting an A3 page in an A4 document.
+%
+% We do this by telling \PKG{typearea} to use an A3 page in landscape
+% more with \cs{KOMAoptions}, and then change the text area with
+% \cs{areaset}.
+% Because the A3 page is twice as wide as the A4 page, we can just add
+% half of the A3 paper width (which would be A4 paper width) to the text
+% width. In this way we keep the same margins.
+%
+% \Example{32}[L]
+% \begin{example}
+% \clearpage
+% \KOMAoptions{paper=A3, paper=landscape, pagesize}
+% \areaset{\dimeval{\textwidth+.5\paperwidth}}{\textheight}
+%
+% A3 page contents
+%
+% \clearpage
+% \normalpapersize
+% \end{example}
+%
 % \section{Float placement}
 %
 % \textbf{Note: This section is not about \pkg{fancyhdr}, but about
