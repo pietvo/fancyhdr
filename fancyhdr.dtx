@@ -6535,6 +6535,47 @@
 % do not call \Cmd{sectionmark}. In these cases we manually add the
 % \cs{checkposinpage} and \cs{setmarks} commands.
 %
+% We end this section with a simplified version of example~36 that uses
+% only the section titles, and not the subsection titles. Also we will
+% use \cs{leftmark} instead of \cs{rightmark}. The page numbers are at
+% the center bottom of the page. The \cs{setmarks} code is put directly
+% in \cs{sectionmark} as it it only used in one place. However, The
+% principles of the sulution are the same, so we just give it without
+% explanation. See above for this.
+%
+% \Example{37}
+% \begin{example}
+% \NewMarkClass{whichpage}
+% \newcommand\whichpage{}
+%
+% \newcommand\checkposinpage{
+%   \ifthenelse{\lengthtest{\pagetotal<4\baselineskip}}%
+%     {\renewcommand{\whichpage}{top\thepage}}%
+%     {\renewcommand{\whichpage}{\thepage}}%
+% }
+%
+% \AddToHook{cmd/section/before}{\checkposinpage}
+%
+% \renewcommand{\sectionmark}[1]{%
+%   \InsertMark{whichpage}{\whichpage}%
+%   \markboth{\thesection\quad#1}{}%
+% }
+%
+% \fancypagestyle*{fancy}{%
+%   \fancyhf{}
+%   \fancyhead[L]{%
+%     \ifthenelse{\equal{\FirstMark{whichpage}}{\thepage}}%
+%       {\TopMark{2e-left}}%
+%       % whichpage != page
+%       {\IfMarksEqualTF{whichpage}{top}{first}%
+%         {\TopMark{2e-left}}% no mark on this page
+%         {\FirstMark{2e-left}}% title at/near the top of the page
+%       }%
+%   }
+%   \fancyfoot[C]{\thepage}
+% }
+% \end{example}
+%
 % \section{How to change shapes and traits of horizontal lines in headers/footers?}
 % \label{sec:headrules}
 %
