@@ -6576,6 +6576,45 @@
 % }
 % \end{example}
 %
+% \section{I want the chapter, section and subsection titles in the header}
+% \label{sec:3titles}
+%
+% We use the standard \LaTeX{} left and right marks, which will be set by
+% the \cs{chapter} and \cs{section} commands, respectively. For the
+% subsection we declare a new mark \texttt{subsection} and then use
+% \cs{FirstMark{subsection}} in the header.
+% 
+% Then we put the chapter title (\cs{leftmark}) in the center of the
+% header, the section title (\cs{rightmark}) at the outside (left even and right odd), and
+% the subsection title (\Cmd{FirstMark\{subsection\}}) at the other end.
+% The section and subsection titles use a smaller font.
+%
+% \Example{38}
+% \begin{example}
+% \NewMarkClass{subsection}
+%
+% \fancyhead[LO,RE]{\footnotesize\FirstMark{subsection}}
+% \fancyhead[C]{\leftmark}
+% \fancyhead[RO,LE]{\footnotesize\rightmark}
+% \fancyfoot[C]{\thepage}
+% \pagestyle{fancy}
+%
+% \renewcommand{\chaptermark}[1]{\markboth{\thechapter. #1}{}}
+% \renewcommand{\sectionmark}[1]{\markright{\thesection. #1}}
+% \renewcommand{\subsectionmark}[1]
+%                {\InsertMark{subsection}{\thesubsection. #1}}
+% \end{example}
+%
+% As a variant, suppose we want both the section and subsection titles in
+% the same field, separated by an en-dash, but we don't want the
+% subsection part if there is no subsection on the page, then we can use
+% \begin{code}
+% \fancyhead[LO,RE]{%
+%   \footnotesize\rightmark\IfMarksEqualF{subsection}{top}{first}
+%                          { -- \FirstMark{subsection}}%
+% }
+% \end{code}
+%
 % \section{How to change shapes and traits of horizontal lines in headers/footers?}
 % \label{sec:headrules}
 %
