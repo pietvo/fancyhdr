@@ -2691,7 +2691,8 @@
 %
 % \begin{flushleft}
 % It is safest to issue these commands \emph{after} the first
-% \Cmd{pagestyle\{fancy\}} command.
+% \Cmd{pagestyle\{fancy\}} command. But see example 19 for a better way
+% to do this.
 % \end{flushleft}
 %
 % And now a complete definition of Lamport's book style. The header has
@@ -2758,10 +2759,12 @@
 % \textbf{NOTE:} If you change the \cs{textwidth} in the middle of your
 % document, for example by using the \PKG{geometry} package,
 % by default the \cs{headwidth} will not change, as it picks up the value
-% of \cs{textwidth} at the beginning of the document. If you want it to track
+% of \cs{textwidth} at the beginning of the document, unless you assign a
+% value to \cs{headwidth} yourself. If you want it to track
 % the changes to \cs{textwidth}, you should use the command \verb|\fancyhfoffset{0pt}|
 % in the neighborhood of your header/footer definitions, unless you
-% already use such an \texttt{\ldots offset} command, of course.
+% already use such an \texttt{\ldots offset} command, of course. See
+% section~\ref{sec:headwidth} for the details.
 % \vspace{\baselineskip}
 % For the second example, we take the \ams/-\LaTeX{} book\footnote{George Grätzer,
 % \textit{Math into LaTeX, An Introduction to \LaTeX{} and \ams/-\LaTeX}, Birkhauser, Boston.}.
@@ -2838,29 +2841,39 @@
 % \label{sec:headwidth}
 %
 % Here is a summary of the calculation of the widths of headers and
-% footers, as illustrated in \smartref{sec:headwidth}{sec:book-examples}.
-% \begin{itemize}
+% footers, as illustrated in
+% \smartref{sec:headwidth}{sec:book-examples}. There are essentially
+% three cases:
+% \begin{enumerate}
 % \CmdIndex{headwidth}%
 % \CmdIndex{textwidth}%
 % \CmdIndex{fancyhfoffset}%
 % \CmdIndex{fancyheadoffset}%
 % \CmdIndex{fancyfootoffset}%
-% \item If no \cs{fancy...offset} commands are given, the default value
-% for \cs{headwidth} is \cs{textwidth}. This is used for the width of
-% both the header and the footer. It is possible to change the value of
-% \cs{headwidth}, for example with \cs{setlength} or \cs{addtolength}.
-% The excess or deficit will be applied to the right for a one-sided
-% document, and for a two-sided document to the right on odd pages and to
-% the left on even pages. The header and the footer will have the same
-% width, \cs{headwidth}.
+% \item If no \cs{fancy...offset} commands are given and no assignments
+% to \cs{headwidth} are made (for example with \cs{setlength} or
+% \cs{addtolength}), the default value for \cs{headwidth} is the value of
+% \cs{textwidth} at the beginning of the document. To be more precise,
+% it is the value of \cs{textwidth} when the first
+% \cmd{pagestyle\{fancy\}} or \cmd{pagestyle\{xxxx\}} with \texttt{xxxx}
+% defined by \cs{fancypagestyle} is given. This value is used for the
+% width of both the header and the footer. Later changes to
+% \cs{textwidth} do not affect \cs{headwidth}.
 % \item If some \cs{fancy...offset} command is given, the header and
 % footer widths are independently calculated by adding the appropriate
-% offsets to \cs{textwidth}. Any changes made to \cs{headwidth} will not
+% offsets to \cs{textwidth}. Any explicit changes made to \cs{headwidth} will not
 % be taken into account. The header/footer will stick in/out at the proper
 % side(s) specified by the offsets.
-% \end{itemize}
-% The file \texttt{example-headwidth.tex} in the \texttt{Examples}
-% branch of the repository illustrates this.
+% \item If no \cs{fancy...offset} commands are given but the value of
+% \cs{headwidth} is changed with \cs{setlength} or \cs{addtolength}, the
+% new value of \cs{headwidth} will be used for both the header and the footer.
+% The excess or deficit relative to \cs{textwidth} will be applied to the right for a one-sided
+% document, and for a two-sided document to the right on odd pages and to
+% the left on even pages.  Later changes to
+% \cs{textwidth} do not affect \cs{headwidth}.
+% \end{enumerate}
+% The file \texttt{example-headwidth.tex} in the \texttt{fancyhdr-examples}
+% repository (\url{https://github.com/pietvo/fancyhdr-examples}) illustrates this.
 %
 % \section{Special page layout for float pages}
 % \label{sec:float}
