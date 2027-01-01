@@ -1,6 +1,6 @@
 % \iffalse meta-comment
 %
-% Copyright (C) 1994-2025 by Pieter van Oostrum <pieter@vanoostrum.org>
+% Copyright (C) 1994-2027 by Pieter van Oostrum <pieter@vanoostrum.org>
 % -------------------------------------------------------
 %
 % This file may be distributed and/or modified under the
@@ -28,12 +28,14 @@
 %<fancyhdr>\ProvidesPackage{fancyhdr}%
 %<fancyheadings>\ProvidesPackage{fancyheadings}
 %<extramarks|extramarks-v4>\ProvidesPackage{extramarks}
-%<fancyhdr|extramarks>           [2025/02/07 v5.2
+%<extramarks>           [2025/02/07 v5.2
+%<fancyhdr>           [2027/01/01 v5.3
 %<fancyhdr>                  Extensive control of page headers and footers]%
 %<fancyheadings>           [2022/11/09 v4.1
 %<fancyheadings>                  Legacy package to call fancyhdr]
 %<extramarks>                  Extra marks for LaTeX]
-%<fancyhdr|extramarks>% Copyright (C) 1994-2025 by Pieter van Oostrum <pieter@vanoostrum.org>
+%<extramarks>% Copyright (C) 1994-2025 by Pieter van Oostrum <pieter@vanoostrum.org>
+%<fancyhdr>% Copyright (C) 1994-2027 by Pieter van Oostrum <pieter@vanoostrum.org>
 %<extramarks-v4>           [2024/11/30 v4.5
 %<extramarks-v4>                 Legacy version of extramarks for LaTeX]
 %<extramarks-v4>% Copyright (C) 1994-2024 by Pieter van Oostrum <pieter@vanoostrum.org>
@@ -226,7 +228,7 @@
 
 \fancypagestyle{copyright}{%
   \fancyfoot[L]{%
-    Copyright \copyright~1994-2025 by Pieter van Oostrum. Distributed under the \LaTeX{}\\
+    Copyright \copyright~1994-2027 by Pieter van Oostrum. Distributed under the \LaTeX{}\\
     Project Public License (LPPL), see \url{http://www.latex-project.org/lppl.txt}}
 }
 
@@ -5799,6 +5801,11 @@
 %   \item Implement \cs{fancyhfwidth} etc. \meta{alignment} option and
 %      the \texttt{*} form of these commands.
 %   \item Documentation updates.
+%   \end{itemize}
+% \item Version 5.3, Jan 1, 2027
+%   \begin{itemize}
+%   \item Bugfix: Make sure \cs{MakeUppercase} is \cs{long} in \cs{nouppercase}.
+%   \item Clarifications about \cs{headwidth} calculation in the documentation.
 %   \end{itemize}
 % \end{itemize}
 %
