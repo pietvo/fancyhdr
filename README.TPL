@@ -5,7 +5,7 @@ The package provides extensive facilities, both for constructing headers
 and footers, and for controlling their use (for example, at times when
 LaTeX would automatically change the heading style in use).
 
-This is version <V> of fancyhdr.sty and extramarks.sty.
+This is version <V> of fancyhdr.sty and <V2a> of extramarks.sty.
 
 The distribution package from CTAN (e.g. fancyhdr.zip)
 consists of the following files:
@@ -18,7 +18,7 @@ fancyhdr.pdf         PDF of the documentation
 After processing (by tex) of fancyhdr.ins, the following package files will be generated:
 
 fancyhdr.sty      <V1> the LaTeX package
-extramarks.sty    <V1> a package for additional marks
+extramarks.sty    <V2> a package for additional marks
 extramarks-v4.sty <V4> a legacy version of extramarks.sty
 fancyheadings.sty <V0> this loads fancyhdr with a warning message
 
@@ -41,10 +41,9 @@ In order to latex the documentation you need to have a copy of
 boxedminipage.sty (CTAN:/macros/latex/contrib/boxedminipage) and
 refcount.sty (CTAN:/macros/latex/contrib/oberdiek/) installed.
 
-The older versions fancyhdr.sty version 3 and extramarks.sty version 2
-are the packages as described in the second edition of The LaTeX
-Companion. That documentation can still be used for the newer
-versions, but some of the newer features will be missing.
+This versions of fancyhdr.sty is also described in The LaTeX Companion
+(third edition). However, the documentation included in this package is
+more elaborate and more up to date.
 
 LICENCE: All files in this package may be distributed under the terms of
 the LaTeX Project Public License, as described in lppl.txt in the base
