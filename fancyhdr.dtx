@@ -7855,6 +7855,8 @@
 %   \changes{fancyhdr v4.3}{2024/07/17}{Replace \cs{f@nch@everypar} by \cs{f@nch@resetpar}.}
 % \changes{fancyhdr v5.2}{2025/01/15}{Use \cs{@ifundefined} instead of
 % \cs{f@nch@ifundefined}.}
+%   \changes{fancyhdr v5.3}{2027/01/01}{Make sure \cs{MakeUppercase} is
+%   \cs{long} in \cs{nouppercase} (Issue \#26 \url{https://github.com/pietvo/fancyhdr/issues/26}).}
 %    \begin{macrocode}
 \def\f@nch@reset{\f@nch@resetpar\restorecr\endlinechar=13
   \catcode`\\=0\catcode`\{=1\catcode`\}=2\catcode`\$=3\catcode`\&=4
@@ -7869,7 +7871,7 @@
   \def\nouppercase##1{{%
       \let\uppercase\relax\let\MakeUppercase\f@nch@noUppercase
       \expandafter\let\csname MakeUppercase \endcsname\relax
-      \expandafter\def\csname MakeUppercase\space\space\space\endcsname
+      \long\expandafter\def\csname MakeUppercase\space\space\space\endcsname
                                                    [####1]####2{####2}%
       ##1}}%
   \@ifundefined{@normalsize} {\normalsize} % for ucthesis.cls

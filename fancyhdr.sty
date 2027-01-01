@@ -369,7 +369,7 @@
   \def\nouppercase##1{{%
       \let\uppercase\relax\let\MakeUppercase\f@nch@noUppercase
       \expandafter\let\csname MakeUppercase \endcsname\relax
-      \expandafter\def\csname MakeUppercase\space\space\space\endcsname
+      \long\expandafter\def\csname MakeUppercase\space\space\space\endcsname
                                                    [####1]####2{####2}%
       ##1}}%
   \@ifundefined{@normalsize} {\normalsize} % for ucthesis.cls
